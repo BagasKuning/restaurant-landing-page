@@ -34,10 +34,7 @@ export default function Menu() {
   return (
     <section id="menu" className="bg-teal py-20 text-paper lg:py-28">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 className="font-display text-4xl font-semibold sm:text-5xl">What's on the table</h2>
-          <p className="text-paper/70">Prices in rupiah · K = thousand</p>
-        </div>
+        <h2 className="font-display text-4xl font-semibold sm:text-5xl">What's on the table</h2>
 
         <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-10 lg:gap-16">
           {SECTIONS.map((section) => (
