@@ -1,14 +1,14 @@
 # Chill Corner · Café & Restaurant
 
 A single-page landing site for a café concept, built with React and Tailwind CSS as a portfolio project.
-Menu items and prices are illustrative.
+Menu items, prices and reviews are illustrative.
 
 ## What's on the page
 
 - **Hero** with the best-selling dish and a WhatsApp reservation link
 - **Menu** rendered as real HTML (drinks and food with prices), not an image
 - **Services**: breakfast, cooked-to-order food, delivery, events and catering
-- **Gallery** and **guest reviews** linked to their TikTok sources
+- **Gallery** and sample **guest reviews**
 
 ## Decisions worth noting
 

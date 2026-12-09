@@ -1,55 +1,47 @@
-import bagas from "../../img/review-bagas.webp";
-
-// Only reviews that link to a public source are shown.
+// Sample reviews: this is a portfolio concept site, so the guests are fictional.
+// The section intro and the footer both say so, to avoid passing them off as real.
 const REVIEWS = [
   {
-    name: "Dwi Bagaskara",
-    photo: bagas,
+    name: "Rina A.",
+    visit: "Weekend brunch",
     quote:
-      "Snacking here is satisfying, from savory to sweet, everything is delicious. For those who love to snack, I highly recommend trying it out! The variety of snacks is unique and super tasty.",
-    source: "https://vt.tiktok.com/ZSYjEb1jL/",
+      "The salmon in spinach cream is the reason I keep coming back. Came for brunch, stayed until the afternoon and nobody rushed us out.",
   },
   {
-    name: "Mursid",
-    quote: "That's great, wellllll.",
-    source: "https://vt.tiktok.com/ZSYjoddbw/",
+    name: "Dimas P.",
+    visit: "Team dinner",
+    quote:
+      "Booked the corner tables for twelve people through WhatsApp. Food came out together and the kopi susu gula aren was a hit.",
+  },
+  {
+    name: "Sari M.",
+    visit: "Afternoon coffee",
+    quote: "Quiet enough to work, the citrus soda is properly refreshing, and the staff remember your order.",
   },
 ];
-
-function Avatar({ name, photo }) {
-  if (photo) {
-    return <img src={photo} alt="" width="56" height="56" loading="lazy" className="h-14 w-14 rounded-full object-cover" />;
-  }
-  return (
-    <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full bg-teal font-display text-xl text-paper">
-      {name.charAt(0)}
-    </span>
-  );
-}
 
 export default function Reviews() {
   return (
     <section id="reviews" className="container-page py-20 lg:py-28">
-      <h2 className="font-display text-4xl font-semibold text-teal sm:text-5xl">What guests say</h2>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <h2 className="font-display text-4xl font-semibold text-teal sm:text-5xl">What guests say</h2>
+        <p className="text-ink/60">Sample reviews for this concept site</p>
+      </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {REVIEWS.map((review) => (
-          <figure key={review.name} className="flex flex-col justify-between rounded-lg border border-teal/15 bg-white/60 p-7 sm:p-9">
-            <blockquote className="font-display text-xl leading-relaxed text-ink sm:text-2xl">
-              “{review.quote}”
-            </blockquote>
+          <figure key={review.name} className="flex flex-col justify-between rounded-lg border border-teal/15 bg-white/60 p-7">
+            <blockquote className="font-display text-xl leading-relaxed text-ink">“{review.quote}”</blockquote>
             <figcaption className="mt-8 flex items-center gap-4">
-              <Avatar name={review.name} photo={review.photo} />
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal font-display text-lg text-paper"
+              >
+                {review.name.charAt(0)}
+              </span>
               <div>
                 <p className="font-medium">{review.name}</p>
-                <a
-                  href={review.source}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal"
-                >
-                  Watch the review on TikTok
-                </a>
+                <p className="text-sm text-ink/60">{review.visit}</p>
               </div>
             </figcaption>
           </figure>

@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="border-t border-paper/10">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
           <p>© 2024 Chill Corner · Built by Dwi Bagaskara</p>
-          <p>Portfolio project: menu items and prices are illustrative.</p>
+          <p>Portfolio project: menu, prices and reviews are illustrative.</p>
         </div>
       </div>
     </footer>
