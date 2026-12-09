@@ -2,38 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchor targets clear of the sticky navbar. */
+    scroll-padding-top: 5rem;
+  }
 
-/* <uniquifier>: Use a unique and descriptive class name */
-/* <weight>: Use a value from 300 to 900 */
-.text-rubik {
-  font-family: "Rubik", sans-serif;
-  font-optical-sizing: auto;
-  /* font-weight: <weight>; */
-  font-style: normal;
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-cyan;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-10;
+  }
 
-body {
-  font-family: "Rubik", sans-serif;
-  /* background: linear-gradient(160deg ,#fafafa, #d0deeb); */
-  background: #f5f8fa;
-  color: #31363F;
-  background-attachment: fixed;
-  /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif; */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2.5 font-medium transition-colors;
+  }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  .btn-primary {
+    @apply btn bg-teal text-paper hover:bg-teal-dark;
+  }
+
+  .btn-ghost {
+    @apply btn border border-teal/30 text-teal hover:border-teal hover:bg-teal/5;
+  }
 }

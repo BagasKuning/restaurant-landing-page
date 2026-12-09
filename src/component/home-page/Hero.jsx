@@ -1,35 +1,50 @@
+import bestSeller from "../../img/best-seller.webp";
+import { whatsappUrl } from "../../contact";
+
+const RESERVE = whatsappUrl("Halo Chill Corner, saya ingin reservasi meja untuk ... orang pada tanggal ...");
+
 export default function Hero() {
   return (
-    <div className="w-full lg:h-screen h-auto sm:py-8 py-14 flex flex-col justify-center sm:px-10 px-6">
-      <div className=" sm:text-left text-center">
-        <div className=" text-primary font-semibold sm:mb-2 mb-9">
-          <h1 className="sm:text-7xl text-6xl">CHILL CORNER</h1>
-          <h2 className="opacity-65 sm:text-7xl text-2xl uppercase sm:mt-0 mt-3">cafe and restaurant</h2>
-        </div>
-        <p className="sm:px-0 px-4">Come relax and enjoy delicious bites and brews at Chill Corner. Your perfect hangout spot awaits!</p>
-      </div>
-
-      <div className="flex md:flex-row flex-col-reverse gap-3 lg:h-auto md:h-[360px] h-[680px] mt-16">
-        <div className="lg:w-1/4 md:w-2/5 w-full bg-[#2f3236] text-white p-5">
-          <h3 className="text-secondary text-2xl font-medium lg:mb-3 mb-5">
-            Best Seller
-          </h3>
-          <p>
-            Combined with protein-rich eggs, fresh lemon and various selected spices. This perfect combination is not only delicious but also nutritious, making it a customer favorite here.
-          </p>
-
-          <div className="lg:mt-8 mt-12">
-            <p>Price</p>
-            <b className=" text-yellow sm:text-4xl text-3xl font-medium">$11</b>
-          </div>
-        </div>
-
-        <div className={`flex-1 relative bg-best-seller bg-cover bg-center h-full`}>
-          <div className=" absolute right-0 -translate-y-7 -translate-x-16 bg-blue-400 p-10 rounded-full" />
-          <div className=" absolute right-0 translate-y-5 -translate-x-2 bg-blue-300 p-7 rounded-full" />
-          <div className=" absolute right-0 translate-y-16 translate-x-6 bg-blue-200 p-4 rounded-full" />
+    <section id="top" className="container-page grid items-center gap-10 pb-16 pt-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pb-24 lg:pt-16">
+      <div>
+        <p className="font-medium text-teal">Café &amp; restaurant · Tebing Tinggi</p>
+        <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.05] text-teal sm:text-6xl lg:text-7xl">
+          Slow afternoons, good coffee, plates worth staying for.
+        </h1>
+        <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
+          Chill Corner is where you come to sit a little longer: a cup from the coffee bar,
+          something warm from the kitchen, and a table that is yours for as long as you like.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={RESERVE} target="_blank" rel="noreferrer" className="btn-primary">
+            Reserve a table
+          </a>
+          <a href="#menu" className="btn-ghost">
+            See the menu
+          </a>
         </div>
       </div>
-    </div>
-  )
+
+      <figure className="relative">
+        <img
+          src={bestSeller}
+          alt="Lemon egg noodles topped with a fried egg, served on a teal table"
+          width="1800"
+          height="1200"
+          fetchpriority="high"
+          className="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[5/4]"
+        />
+        <figcaption className="mt-3 rounded-lg bg-teal p-5 text-paper sm:absolute sm:bottom-4 sm:left-4 sm:mt-0 sm:max-w-[16rem]">
+          <span className="text-sm text-paper/70">Our best seller</span>
+          <span className="mt-1 flex items-baseline justify-between gap-4">
+            <span className="font-display text-2xl">Lemon Egg Noodles</span>
+            <span className="font-display text-2xl text-citrus">55K</span>
+          </span>
+          <span className="mt-2 block text-sm leading-relaxed text-paper/80">
+            Springy noodles, a soft fried egg, fresh lemon and our house spice mix.
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  );
 }
